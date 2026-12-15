@@ -292,11 +292,8 @@ h1 span {
 }
 
 .kiosk-nav {
-  position: absolute;
-  top: 50%;
   width: 42px;
   height: 48px;
-  transform: translateY(-50%);
   border: 0;
   border-radius: 9px;
   background: #ffffff16;
@@ -305,12 +302,12 @@ h1 span {
   cursor: pointer;
 }
 
-.kiosk-nav:first-child {
-  left: 8px;
-}
-
-.kiosk-nav:last-child {
-  right: 8px;
+.kiosk-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 10px;
 }
 
 @media(prefers-reduced-motion: reduce) {
@@ -320,8 +317,6 @@ h1 span {
 }
 
 .kiosk-counter {
-  display: block;
-  margin-top: 10px;
   color: #aaa8bc;
   text-align: center;
   font-size: 12px;
@@ -450,13 +445,15 @@ CONOCE MÀS DE NOSOTROS
           onclick="cerrarKiosco()">×</button>
   <h2 id="kioskTitle">MENÚ Y PROMOCIONES</h2>
   <div class="kiosk-gallery">
+    <img id="kioskImage" src="MENU.png" alt="MENU.png">
+  </div>
+  <div class="kiosk-controls">
     <button class="kiosk-nav" type="button" aria-label="Imagen anterior"
             onclick="cambiarImagenKiosco(-1)">‹</button>
-    <img id="kioskImage" src="MENU.png" alt="MENU.png">
+    <span class="kiosk-counter" id="kioskCounter" aria-live="polite"></span>
     <button class="kiosk-nav" type="button" aria-label="Imagen siguiente"
             onclick="cambiarImagenKiosco(1)">›</button>
   </div>
-  <span class="kiosk-counter" id="kioskCounter" aria-live="polite"></span>
 </dialog>
 
 <h3 class="section-title">
@@ -547,7 +544,8 @@ const imagenesKiosco = [
   "NACHOS.jpg",
   "PIZZA.png",
   "PRM SANG.jpg",
-  "PRM ESCOL.png"
+  "PRM ESCOL.png",
+  "Promo Yogur.png"
 ];
 let indiceImagenKiosco = 0;
 let transicionImagenKiosco = null;

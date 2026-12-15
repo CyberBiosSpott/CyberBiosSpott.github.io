@@ -259,7 +259,7 @@ h1 span {
 }
 
 .carousel-dialog {
-  width: min(900px, calc(100vw - 24px));
+  width: fit-content;
 }
 
 .carousel-dialog h2 {
@@ -269,16 +269,14 @@ h1 span {
 }
 
 .kiosk-gallery {
-  display: grid;
-  grid-template-columns: 42px minmax(0, 1fr) 42px;
-  align-items: center;
-  gap: 10px;
+  position: relative;
 }
 
 .kiosk-gallery img {
-  width: 100%;
-  height: min(65vh, 680px);
-  max-height: calc(100dvh - 170px);
+  width: auto;
+  max-width: calc(100vw - 48px);
+  height: auto;
+  max-height: calc(100dvh - 180px);
   object-fit: contain;
   transition: opacity .2s ease, transform .2s ease;
 }
@@ -294,14 +292,25 @@ h1 span {
 }
 
 .kiosk-nav {
+  position: absolute;
+  top: 50%;
   width: 42px;
   height: 48px;
+  transform: translateY(-50%);
   border: 0;
   border-radius: 9px;
   background: #ffffff16;
   color: white;
   font-size: 30px;
   cursor: pointer;
+}
+
+.kiosk-nav:first-child {
+  left: 8px;
+}
+
+.kiosk-nav:last-child {
+  right: 8px;
 }
 
 @media(prefers-reduced-motion: reduce) {
